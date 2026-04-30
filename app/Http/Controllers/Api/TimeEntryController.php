@@ -20,11 +20,16 @@ class TimeEntryController extends Controller
             'employee:id,name',
             'project:id,name',
             'task:id,name',
-        ])->orderByDesc('date')->orderByDesc('id');
+        ]);
 
         if ($request->filled('company_id') && $request->company_id !== 'all') {
             $query->where('company_id', (int) $request->company_id);
         }
+
+        $allowed = ['date', 'hours'];
+        $sortBy  = in_array($request->sort_by, $allowed) ? $request->sort_by : 'date';
+        $sortDir = $request->sort_dir === 'asc' ? 'asc' : 'desc';
+        $query->orderBy($sortBy, $sortDir)->orderByDesc('id');
 
         $perPage = min((int) $request->get('per_page', 50), 200);
         $entries = $query->paginate($perPage);
