@@ -1,0 +1,69 @@
+{
+  "title": "Time Tracker - AI Development Conversation Export",
+  "messages": [
+    {
+      "role": "user",
+      "content": "I need to build a Laravel + Vue 3 time entry application. Here are the full requirements:\n\n\"Engineering Test Exercise: Laravel + Vue Time Entry Interface\nWe would like you to build a small Laravel + Vue application that allows users to create and view employee time entries.\n\nTech Stack: Laravel, Vue with Composition API. Authentication is not required.\n\nGoal: Build a simple interface where a user can enter time entries for employees. Each time entry should include: Company, Date, Employee, Project, Task, Hours.\n\nRequired Database Structure:\n- companies, employees, tasks, projects, time_entries tables\n- A company has many employees. An employee can belong to multiple companies.\n- A company has its own set of tasks and projects.\n- Employees are assigned to one or more projects.\n- A time entry belongs to a company, employee, project, task, and date.\n\nBusiness Rules:\n- An employee can only work on one project per date.\n- An employee can work on multiple tasks for that same project on the same date.\n- This rule should be enforced through validation, not just frontend behavior.\n\nInterface Requirements:\n- Two tabs: New Entries and History\n- A company dropdown at the top (All or a specific company, default All)\n- New Entries tab: table where each row is a new time entry with fields Company, Date, Employee, Project, Task, Hours. User can add more rows before submitting.\n- History tab: read-only table listing all submitted entries.\n- API endpoints should enforce relationships (employees/projects/tasks scoped to company).\n- Interface should be keyboard-friendly (Tab to navigate fields).\n\nBonus features:\n- Edit existing entries from History tab\n- Faster data entry (duplicate row, reuse values)\n- Row-level validation error display\n- History table improvements (sorting, pagination)\n- AI-assisted entry: user types plain English like 'John worked on Project X on 01/01/2026 for 4 hours' and the app parses and fills the table\n\nPerformance: Think about caching API responses and avoiding unnecessary calls.\"\n\nPlease build the complete Laravel backend first: migrations, models, seeders, form requests, controllers, and routes."
+    },
+    {
+      "role": "user",
+      "content": "Please scaffold the Vue frontend. Set up Vite, Tailwind, the app shell (App.vue with header, tabs, and company selector), the Pinia reference data store, and the API service. Also create placeholder components for NewEntriesTab and HistoryTab."
+    },
+    {
+      "role": "user",
+      "content": "Please build the New Entries tab with the following requirements:\n- Table columns: Company (hidden when locked globally), Date, Employee, Project, Task, Hours, Actions\n- When a specific company is selected globally, lock all rows to that company and hide the Company column\n- Employee and Task dropdowns should be disabled until a company is selected\n- Project dropdown should be disabled until an employee is selected\n- Cascading behavior: selecting a company loads employees and tasks; selecting an employee loads projects scoped to that employee and company\n- Pressing Tab on the last field of the last row should add a new row\n- Pressing Enter on the hours field should move to the next row\n- Include a duplicate row button (copies company, date, employee)\n- Submit all rows to POST /time-entries and map validation errors back to each row and field\n- Display a success banner with auto-dismiss and validation error banners\n- Show a lock hint when a company is locked globally\n- Include an AI entry input above the table as a placeholder"
+    },
+    {
+      "role": "user",
+      "content": "Please build the History tab with the following requirements:\n- Paginated table displaying all time entries with columns: Company (visible when All is selected), Date (sortable), Employee, Project, Task, Hours (sortable), Actions\n- Apply company filtering from the global selector\n- Enable sorting by date and hours with ascending and descending toggle\n- Implement pagination with previous, next, and ellipsis for skipped pages\n- Show Edit and Delete buttons on row hover\n- Support inline editing with Save, Cancel, and Delete actions\n- Show inline confirmation for deletion (Yes or No)\n- Display total hours per page in the footer\n- Update TimeEntryController index to support sort_by and sort_dir query parameters"
+    },
+    {
+      "role": "user",
+      "content": "At this point, have all core requirements been implemented? Please respond briefly."
+    },
+    {
+      "role": "user",
+      "content": "Which bonus features from the requirements have been implemented so far? Please respond briefly."
+    },
+    {
+      "role": "user",
+      "content": "For the AI-assisted entry feature, please review the requirements and outline your implementation plan before writing any code."
+    },
+    {
+      "role": "user",
+      "content": "I would like to use the OpenAI API for this feature instead of any other provider."
+    },
+    {
+      "role": "user",
+      "content": "Have you accounted for all necessary validation for this feature? Please summarize what is covered before proceeding."
+    },
+    {
+      "role": "user",
+      "content": "Please proceed with the implementation."
+    },
+    {
+      "role": "user",
+      "content": "Please review the project and identify any syntax errors or security issues. Provide findings only."
+    },
+    {
+      "role": "user",
+      "content": "Please fix all identified issues."
+    },
+    {
+      "role": "user",
+      "content": "There are two company dropdowns in the interface, one in the top-right corner and another in the input section. When I select \"All\" from the top-right dropdown, the Employee, Project, and Task fields become disabled, preventing data entry.\n\nPlease review and explain the issue. Provide analysis only."
+    },
+    {
+      "role": "user",
+      "content": "Please apply the necessary fixes."
+    },
+    {
+      "role": "user",
+      "content": "Please remove the \"select\" placeholder option from all dropdown menus."
+    },
+    {
+      "role": "user",
+      "content": "Please create both unit tests and end-to-end tests for the application."
+    }
+  ]
+}
