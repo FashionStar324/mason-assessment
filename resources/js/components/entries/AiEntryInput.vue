@@ -58,7 +58,7 @@ async function parse() {
       <input
         v-model="text"
         type="text"
-        placeholder='e.g. "John worked on Project X on 01/01/2026 doing cleanup for 4 hours"'
+        placeholder='e.g. "John Smith worked on Website Redesign for Acme Corp on 01/01/2026 doing Development for 4 hours"'
         class="flex-1 rounded-md border border-violet-200 bg-white px-3 py-2 text-sm placeholder-gray-400 focus:border-violet-400 focus:outline-none focus:ring-1 focus:ring-violet-400 disabled:opacity-60"
         :disabled="loading"
         @keydown.enter.prevent="parse"
