@@ -34,4 +34,7 @@ export const api = {
 
     deleteTimeEntry: (id) =>
         http.delete(`/time-entries/${id}`),
+
+    parseEntry: (text, companyId = null) =>
+        http.post('/ai/parse-entry', { text, company_id: companyId }).then(r => r.data),
 }

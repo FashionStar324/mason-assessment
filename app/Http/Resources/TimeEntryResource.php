@@ -15,7 +15,7 @@ class TimeEntryResource extends JsonResource
             'employee' => ['id' => $this->employee->id, 'name' => $this->employee->name],
             'project'  => ['id' => $this->project->id,  'name' => $this->project->name],
             'task'     => ['id' => $this->task->id,     'name' => $this->task->name],
-            'date'     => $this->date,
+            'date'     => $this->date->format('Y-m-d'),
             'hours'    => (float) $this->hours,
         ];
     }

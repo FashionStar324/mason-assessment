@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue'
 import EntryRow from './EntryRow.vue'
+import AiEntryInput from './AiEntryInput.vue'
 import { useEntryRows } from '../../composables/useEntryRows.js'
 import { useReferenceDataStore } from '../../stores/referenceData.js'
 
@@ -23,6 +24,7 @@ const {
     addRow,
     removeRow,
     duplicateRow,
+    populateRow,
     submitAll,
     clearSuccess,
     clearError,
@@ -59,6 +61,25 @@ async function handleDuplicate(index) {
     await duplicateRow(index)
     await nextTick()
     rowRefs.value[index + 1]?.focusField('project')
+}
+
+async function handleAiParsed(data) {
+    // If there's only one completely empty row, populate it directly instead of adding another
+    const first = rows.value[0]
+    const onlyEmpty = rows.value.length === 1
+        && !first.company_id && !first.employee_id
+        && !first.project_id && !first.task_id && !first.hours
+
+    let targetIndex
+    if (onlyEmpty) {
+        targetIndex = 0
+    } else {
+        await addRow()
+        await nextTick()
+        targetIndex = rows.value.length - 1
+    }
+
+    await populateRow(targetIndex, data)
 }
 
 const hasErrors = computed(() =>
@@ -125,6 +146,12 @@ const totalHours = computed(() =>
         </svg>
       </button>
     </div>
+
+    <!-- AI entry input -->
+    <AiEntryInput
+      :selected-company-id="selectedCompanyId"
+      @parsed="handleAiParsed"
+    />
 
     <!-- Locked company hint -->
     <div v-if="isLocked" class="flex items-center gap-1.5 text-xs text-indigo-600">

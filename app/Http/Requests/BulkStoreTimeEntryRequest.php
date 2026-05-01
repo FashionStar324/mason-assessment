@@ -88,12 +88,12 @@ class BulkStoreTimeEntryRequest extends FormRequest
                 }
 
                 // Project belongs to company
-                if ($project && $project->company_id != $companyId) {
+                if ($project && $project->company_id !== (int) $companyId) {
                     $validator->errors()->add("entries.{$i}.project_id", 'This project does not belong to the selected company.');
                 }
 
                 // Task belongs to company
-                if ($task && $task->company_id != $companyId) {
+                if ($task && $task->company_id !== (int) $companyId) {
                     $validator->errors()->add("entries.{$i}.task_id", 'This task does not belong to the selected company.');
                 }
 

@@ -32,16 +32,18 @@ export function useEntryRows(selectedCompanyId) {
     const successCount = ref(0)
     const submitError = ref(null)
 
-    // When global company filter changes, lock all rows to the new company
+    // When global company filter changes, lock all rows to the new company.
+    // When switching back to "All" (null), keep each row's existing company so
+    // the employee/project/task dropdowns remain usable.
     watch(selectedCompanyId, async (newVal) => {
-        for (const row of rows.value) {
-            row.company_id  = newVal
-            row.employee_id = null
-            row.project_id  = null
-            row.task_id     = null
-            row.errors      = {}
-        }
-        if (newVal) {
+        if (newVal !== null) {
+            for (const row of rows.value) {
+                row.company_id  = newVal
+                row.employee_id = null
+                row.project_id  = null
+                row.task_id     = null
+                row.errors      = {}
+            }
             await store.fetchEmployeesForCompany(newVal)
             await store.fetchTasksForCompany(newVal)
         }
@@ -108,6 +110,27 @@ export function useEntryRows(selectedCompanyId) {
         }
     }
 
+    async function populateRow(index, data) {
+        const row = rows.value[index]
+
+        row.company_id = data.company_id
+        if (data.company_id) {
+            await store.fetchEmployeesForCompany(data.company_id)
+            await store.fetchTasksForCompany(data.company_id)
+        }
+
+        row.employee_id = data.employee_id
+        if (data.employee_id && data.company_id) {
+            await store.fetchProjectsForEmployee(data.employee_id, data.company_id)
+        }
+
+        row.project_id = data.project_id
+        row.task_id    = data.task_id
+        row.date       = data.date
+        row.hours      = String(data.hours)
+        row.errors     = {}
+    }
+
     async function submitAll() {
         submitting.value  = true
         submitError.value = null
@@ -160,6 +183,7 @@ export function useEntryRows(selectedCompanyId) {
         addRow,
         removeRow,
         duplicateRow,
+        populateRow,
         submitAll,
         clearSuccess,
         clearError,

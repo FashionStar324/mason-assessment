@@ -15,7 +15,7 @@ defineEmits(['update:modelValue'])
       :value="modelValue"
       @change="$emit('update:modelValue', $event.target.value ? Number($event.target.value) : null)"
     >
-      <option :value="null">All</option>
+      <option value="">All</option>
       <option v-for="c in companies" :key="c.id" :value="c.id">{{ c.name }}</option>
     </select>
   </div>

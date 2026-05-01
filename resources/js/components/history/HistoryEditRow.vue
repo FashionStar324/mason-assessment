@@ -95,8 +95,9 @@ async function deleteEntry() {
     try {
         await api.deleteTimeEntry(props.entry.id)
         emit('deleted', props.entry.id)
-    } catch {
-        deleting.value = false
+    } catch (err) {
+        errors.value.delete = err.response?.data?.message ?? 'Failed to delete. Please try again.'
+        deleting.value      = false
         confirmDelete.value = false
     }
 }
@@ -116,8 +117,7 @@ function fieldClass(field) {
         :value="local.company_id"
         @change="onCompanyChange($event.target.value)"
       >
-        <option :value="null">— select —</option>
-        <option v-for="c in store.companies" :key="c.id" :value="c.id">{{ c.name }}</option>
+<option v-for="c in store.companies" :key="c.id" :value="c.id">{{ c.name }}</option>
       </select>
       <p v-if="errors.company_id" class="mt-0.5 text-xs text-red-500 leading-tight">{{ errors.company_id }}</p>
     </td>
@@ -142,8 +142,7 @@ function fieldClass(field) {
         :value="local.employee_id"
         @change="onEmployeeChange($event.target.value)"
       >
-        <option :value="null">— select —</option>
-        <option v-for="e in employees" :key="e.id" :value="e.id">{{ e.name }}</option>
+<option v-for="e in employees" :key="e.id" :value="e.id">{{ e.name }}</option>
       </select>
       <p v-if="errors.employee_id" class="mt-0.5 text-xs text-red-500 leading-tight">{{ errors.employee_id }}</p>
     </td>
@@ -157,8 +156,7 @@ function fieldClass(field) {
         :value="local.project_id"
         @change="local.project_id = $event.target.value ? Number($event.target.value) : null"
       >
-        <option :value="null">— select —</option>
-        <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+<option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
       </select>
       <p v-if="errors.project_id" class="mt-0.5 text-xs text-red-500 leading-tight">{{ errors.project_id }}</p>
     </td>
@@ -172,8 +170,7 @@ function fieldClass(field) {
         :value="local.task_id"
         @change="local.task_id = $event.target.value ? Number($event.target.value) : null"
       >
-        <option :value="null">— select —</option>
-        <option v-for="t in tasks" :key="t.id" :value="t.id">{{ t.name }}</option>
+<option v-for="t in tasks" :key="t.id" :value="t.id">{{ t.name }}</option>
       </select>
       <p v-if="errors.task_id" class="mt-0.5 text-xs text-red-500 leading-tight">{{ errors.task_id }}</p>
     </td>
@@ -239,6 +236,8 @@ function fieldClass(field) {
           No
         </button>
       </div>
+
+      <p v-if="errors.delete" class="mt-1 text-xs text-red-500 leading-tight">{{ errors.delete }}</p>
     </td>
   </tr>
 </template>

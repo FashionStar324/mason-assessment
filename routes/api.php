@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AiController;
 use App\Http\Controllers\Api\CompanyController;
 use App\Http\Controllers\Api\EmployeeController;
 use App\Http\Controllers\Api\ProjectController;
@@ -21,3 +22,6 @@ Route::get('/time-entries', [TimeEntryController::class, 'index']);
 Route::post('/time-entries', [TimeEntryController::class, 'store']);
 Route::put('/time-entries/{timeEntry}', [TimeEntryController::class, 'update']);
 Route::delete('/time-entries/{timeEntry}', [TimeEntryController::class, 'destroy']);
+
+// AI entry parsing
+Route::post('/ai/parse-entry', [AiController::class, 'parseEntry']);

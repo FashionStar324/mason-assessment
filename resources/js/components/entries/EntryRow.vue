@@ -80,8 +80,7 @@ function fieldClass(field) {
         :value="row.company_id"
         @change="change('company_id', $event.target.value)"
       >
-        <option :value="null">— select —</option>
-        <option v-for="c in store.companies" :key="c.id" :value="c.id">{{ c.name }}</option>
+<option v-for="c in store.companies" :key="c.id" :value="c.id">{{ c.name }}</option>
       </select>
       <p v-if="row.errors.company_id" class="mt-0.5 text-xs text-red-500 leading-tight">
         {{ row.errors.company_id }}
@@ -113,8 +112,7 @@ function fieldClass(field) {
         :value="row.employee_id"
         @change="change('employee_id', $event.target.value)"
       >
-        <option :value="null">— select —</option>
-        <option v-for="e in employees" :key="e.id" :value="e.id">{{ e.name }}</option>
+<option v-for="e in employees" :key="e.id" :value="e.id">{{ e.name }}</option>
       </select>
       <p v-if="row.errors.employee_id" class="mt-0.5 text-xs text-red-500 leading-tight">
         {{ row.errors.employee_id }}
@@ -131,8 +129,7 @@ function fieldClass(field) {
         :value="row.project_id"
         @change="change('project_id', $event.target.value)"
       >
-        <option :value="null">— select —</option>
-        <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+<option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
       </select>
       <p v-if="row.errors.project_id" class="mt-0.5 text-xs text-red-500 leading-tight">
         {{ row.errors.project_id }}
@@ -149,8 +146,7 @@ function fieldClass(field) {
         :value="row.task_id"
         @change="change('task_id', $event.target.value)"
       >
-        <option :value="null">— select —</option>
-        <option v-for="t in tasks" :key="t.id" :value="t.id">{{ t.name }}</option>
+<option v-for="t in tasks" :key="t.id" :value="t.id">{{ t.name }}</option>
       </select>
       <p v-if="row.errors.task_id" class="mt-0.5 text-xs text-red-500 leading-tight">
         {{ row.errors.task_id }}
