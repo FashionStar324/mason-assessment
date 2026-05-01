@@ -13,7 +13,10 @@ vi.mock('../services/api.js', () => ({
 }))
 
 describe('referenceData store', () => {
-    beforeEach(() => setActivePinia(createPinia()))
+    beforeEach(() => {
+        vi.clearAllMocks()
+        setActivePinia(createPinia())
+    })
 
     it('getEmployees returns empty array before fetch', () => {
         const store = useReferenceDataStore()

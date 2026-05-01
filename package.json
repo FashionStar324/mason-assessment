@@ -6,7 +6,7 @@
         "build": "vite build",
         "test": "vitest run",
         "test:watch": "vitest",
-        "test:e2e": "playwright test"
+        "test:e2e": "php artisan cache:clear && playwright test"
     },
     "dependencies": {
         "axios": "^1.6.4",

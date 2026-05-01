@@ -6,5 +6,7 @@ export default defineConfig({
     test: {
         environment: 'happy-dom',
         globals: true,
+        include: ['resources/js/tests/**/*.test.js'],
+        exclude: ['node_modules/**', 'e2e/**'],
     },
 })

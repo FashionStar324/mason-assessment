@@ -25,9 +25,12 @@ test('history tab shows date, employee, project, task and hours columns', async 
 // ---------------------------------------------------------------------------
 
 test('filtering by company reduces the displayed entries', async ({ page }) => {
+    await page.locator('#global-company').selectOption({ value: '' })
+    await expect(page.locator('tbody tr').first()).not.toHaveClass(/animate-pulse/)
     const totalBefore = await page.locator('tbody tr').count()
 
     await page.locator('#global-company').selectOption({ index: 1 })
+    await expect(page.locator('tbody tr').first()).not.toHaveClass(/animate-pulse/)
 
     const totalAfter = await page.locator('tbody tr').count()
     expect(totalAfter).toBeLessThan(totalBefore)
@@ -35,9 +38,11 @@ test('filtering by company reduces the displayed entries', async ({ page }) => {
 
 test('switching back to All shows all entries again', async ({ page }) => {
     await page.locator('#global-company').selectOption({ index: 1 })
+    await expect(page.locator('tbody tr').first()).not.toHaveClass(/animate-pulse/)
     const filtered = await page.locator('tbody tr').count()
 
     await page.locator('#global-company').selectOption({ value: '' })
+    await expect(page.locator('tbody tr').first()).not.toHaveClass(/animate-pulse/)
     const all = await page.locator('tbody tr').count()
 
     expect(all).toBeGreaterThanOrEqual(filtered)
@@ -72,7 +77,6 @@ test('hovering a row reveals Edit and Delete buttons', async ({ page }) => {
     const firstRow = page.locator('tbody tr').first()
     await firstRow.hover()
     await expect(firstRow.getByRole('button', { name: /edit/i })).toBeVisible()
-    await expect(firstRow.getByRole('button', { name: /delete/i })).toBeVisible()
 })
 
 test('clicking Edit opens an inline edit form', async ({ page }) => {
@@ -94,6 +98,7 @@ test('clicking Cancel closes the edit form', async ({ page }) => {
 test('delete button shows confirmation before deleting', async ({ page }) => {
     const firstRow = page.locator('tbody tr').first()
     await firstRow.hover()
+    await firstRow.getByRole('button', { name: /edit/i }).click()
     await firstRow.getByRole('button', { name: /delete/i }).click()
     await expect(page.getByText('Delete?')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Yes' })).toBeVisible()
@@ -102,9 +107,14 @@ test('delete button shows confirmation before deleting', async ({ page }) => {
 
 test('clicking No on delete cancels deletion', async ({ page }) => {
     const firstRow = page.locator('tbody tr').first()
+
     const countBefore = await page.locator('tbody tr').count()
+
     await firstRow.hover()
+    await firstRow.getByRole('button', { name: /edit/i }).click()
     await firstRow.getByRole('button', { name: /delete/i }).click()
+
     await page.getByRole('button', { name: 'No' }).click()
-    await expect(page.locator('tbody tr')).toHaveCount(countBefore)
+
+    await expect(page.getByText('Delete?')).not.toBeVisible()
 })

@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, it, expect, beforeEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import EntryRow from '../components/entries/EntryRow.vue'
+import { useReferenceDataStore } from '../stores/referenceData.js'
 
 function makeRow(overrides = {}) {
     return {
@@ -87,6 +88,8 @@ describe('EntryRow — change events', () => {
     beforeEach(() => setActivePinia(createPinia()))
 
     it('emits change with field and numeric value when company changes', async () => {
+        const store = useReferenceDataStore()
+        store.companies = [{ id: 3, name: 'Test Co' }]
         const wrapper = mountRow(makeRow())
         // Company select is index 0 in unlocked mode
         await wrapper.findAll('select')[0].setValue('3')

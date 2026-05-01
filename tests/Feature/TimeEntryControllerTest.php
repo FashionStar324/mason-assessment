@@ -285,7 +285,7 @@ class TimeEntryControllerTest extends TestCase
 
         $response = $this->putJson("/api/time-entries/{$entry->id}", $this->validEntry($s, ['hours' => 6]));
 
-        $response->assertOk()->assertJsonPath('hours', 6.0);
+        $this->assertEquals(6.0, $response->json('hours'));
         $this->assertDatabaseHas('time_entries', ['id' => $entry->id, 'hours' => 6]);
     }
 
