@@ -15,65 +15,65 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // ---------- Companies ----------
-        $acme    = Company::create(['name' => 'Acme Corp']);
-        $globex  = Company::create(['name' => 'Globex Industries']);
-        $initech = Company::create(['name' => 'Initech Solutions']);
+        $acme    = Company::firstOrCreate(['name' => 'Acme Corp']);
+        $globex  = Company::firstOrCreate(['name' => 'Globex Industries']);
+        $initech = Company::firstOrCreate(['name' => 'Initech Solutions']);
 
         // ---------- Employees ----------
         $employees = collect([
             'John Smith', 'Jane Doe', 'Bob Johnson', 'Alice Williams',
             'Charlie Brown', 'Diana Prince', 'Eve Davis', 'Frank Miller',
             'Grace Lee', 'Henry Wilson',
-        ])->map(fn ($name) => Employee::create(['name' => $name]));
+        ])->map(fn ($name) => Employee::firstOrCreate(['name' => $name]));
 
         [$john, $jane, $bob, $alice, $charlie, $diana, $eve, $frank, $grace, $henry] = $employees;
 
         // ---------- Company ↔ Employee assignments ----------
-        $acme->employees()->attach([$john->id, $jane->id, $bob->id, $alice->id, $henry->id]);
-        $globex->employees()->attach([$charlie->id, $diana->id, $eve->id, $john->id, $henry->id]);
-        $initech->employees()->attach([$frank->id, $grace->id, $bob->id, $eve->id, $henry->id]);
+        $acme->employees()->syncWithoutDetaching([$john->id, $jane->id, $bob->id, $alice->id, $henry->id]);
+        $globex->employees()->syncWithoutDetaching([$charlie->id, $diana->id, $eve->id, $john->id, $henry->id]);
+        $initech->employees()->syncWithoutDetaching([$frank->id, $grace->id, $bob->id, $eve->id, $henry->id]);
 
         // ---------- Projects ----------
         $acmeProjects = collect([
             'Website Redesign', 'Mobile App', 'Data Migration', 'CRM Integration',
-        ])->map(fn ($name) => Project::create(['company_id' => $acme->id, 'name' => $name]));
+        ])->map(fn ($name) => Project::firstOrCreate(['company_id' => $acme->id, 'name' => $name]));
 
         $globexProjects = collect([
             'Plant Control System', 'Safety Protocols', 'HR Portal', 'Inventory System',
-        ])->map(fn ($name) => Project::create(['company_id' => $globex->id, 'name' => $name]));
+        ])->map(fn ($name) => Project::firstOrCreate(['company_id' => $globex->id, 'name' => $name]));
 
         $initechProjects = collect([
             'TPS Automation', 'Database Migration', 'Employee Portal', 'Payroll System',
-        ])->map(fn ($name) => Project::create(['company_id' => $initech->id, 'name' => $name]));
+        ])->map(fn ($name) => Project::firstOrCreate(['company_id' => $initech->id, 'name' => $name]));
 
         // ---------- Employee ↔ Project assignments ----------
         // Acme
-        $acmeProjects[0]->employees()->attach([$john->id, $jane->id, $alice->id]);
-        $acmeProjects[1]->employees()->attach([$jane->id, $bob->id, $henry->id]);
-        $acmeProjects[2]->employees()->attach([$bob->id, $alice->id]);
-        $acmeProjects[3]->employees()->attach([$john->id, $henry->id]);
+        $acmeProjects[0]->employees()->syncWithoutDetaching([$john->id, $jane->id, $alice->id]);
+        $acmeProjects[1]->employees()->syncWithoutDetaching([$jane->id, $bob->id, $henry->id]);
+        $acmeProjects[2]->employees()->syncWithoutDetaching([$bob->id, $alice->id]);
+        $acmeProjects[3]->employees()->syncWithoutDetaching([$john->id, $henry->id]);
 
         // Globex
-        $globexProjects[0]->employees()->attach([$charlie->id, $diana->id, $henry->id]);
-        $globexProjects[1]->employees()->attach([$diana->id, $eve->id]);
-        $globexProjects[2]->employees()->attach([$charlie->id, $john->id]);
-        $globexProjects[3]->employees()->attach([$eve->id, $henry->id]);
+        $globexProjects[0]->employees()->syncWithoutDetaching([$charlie->id, $diana->id, $henry->id]);
+        $globexProjects[1]->employees()->syncWithoutDetaching([$diana->id, $eve->id]);
+        $globexProjects[2]->employees()->syncWithoutDetaching([$charlie->id, $john->id]);
+        $globexProjects[3]->employees()->syncWithoutDetaching([$eve->id, $henry->id]);
 
         // Initech
-        $initechProjects[0]->employees()->attach([$frank->id, $grace->id]);
-        $initechProjects[1]->employees()->attach([$bob->id, $henry->id]);
-        $initechProjects[2]->employees()->attach([$grace->id, $eve->id]);
-        $initechProjects[3]->employees()->attach([$frank->id, $bob->id]);
+        $initechProjects[0]->employees()->syncWithoutDetaching([$frank->id, $grace->id]);
+        $initechProjects[1]->employees()->syncWithoutDetaching([$bob->id, $henry->id]);
+        $initechProjects[2]->employees()->syncWithoutDetaching([$grace->id, $eve->id]);
+        $initechProjects[3]->employees()->syncWithoutDetaching([$frank->id, $bob->id]);
 
         // ---------- Tasks ----------
         $acmeTasks = collect(['Development', 'Design', 'Testing', 'Documentation', 'Code Review'])
-            ->map(fn ($name) => Task::create(['company_id' => $acme->id, 'name' => $name]));
+            ->map(fn ($name) => Task::firstOrCreate(['company_id' => $acme->id, 'name' => $name]));
 
         $globexTasks = collect(['Engineering', 'Safety Analysis', 'Testing', 'Reporting', 'Compliance'])
-            ->map(fn ($name) => Task::create(['company_id' => $globex->id, 'name' => $name]));
+            ->map(fn ($name) => Task::firstOrCreate(['company_id' => $globex->id, 'name' => $name]));
 
         $initechTasks = collect(['Development', 'Analysis', 'Documentation', 'Testing', 'Meeting'])
-            ->map(fn ($name) => Task::create(['company_id' => $initech->id, 'name' => $name]));
+            ->map(fn ($name) => Task::firstOrCreate(['company_id' => $initech->id, 'name' => $name]));
 
         // ---------- Time Entries (historical) ----------
         $today = Carbon::today();
