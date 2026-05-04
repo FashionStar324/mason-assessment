@@ -94,3 +94,46 @@ Enforced at the backend in `BulkStoreTimeEntryRequest`:
 
 ### Cascade Deletes
 All foreign keys on `time_entries` use `cascadeOnDelete` so removing a company, employee, project, or task cleans up its entries.
+
+---
+
+## Testing
+
+A comprehensive test suite was added beyond the project requirements, covering the backend, frontend, and end-to-end behavior.
+
+### Backend (PHPUnit)
+
+Feature tests for all API controllers and business rules.
+
+```bash
+php artisan test
+```
+
+Covers:
+- All reference data endpoints (`CompanyController`, `EmployeeController`, `ProjectController`, `TaskController`)
+- Time entry index with pagination, sorting, and company filtering
+- Bulk create validation (required fields, value ranges, relationship integrity, one-project-per-day business rule)
+- Update validation (same rules, excluding the current entry from conflict checks)
+- Delete (success and 404 handling)
+
+### Frontend Unit Tests (Vitest)
+
+```bash
+npm run test
+```
+
+Covers:
+- `CompanySelector` — props and v-model binding
+- `EntryRow` — field rendering, error states, disabled states
+- `useEntryRows` composable — state management, cascading field resets, row operations, bulk submission, error handling
+- `referenceData` Pinia store — caching logic, data fetching, getters
+
+### End-to-End Tests (Playwright)
+
+```bash
+npx playwright test
+```
+
+Covers:
+- New Entries tab: initial state, field disabling, company locking/unlocking, multi-row workflows, submission feedback
+- History tab: table rendering, pagination, sorting
